@@ -1,0 +1,1637 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeAcademy - Programming Education Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#6366f1",
+              secondary: "#8b5cf6",
+              accent: "#06b6d4",
+              darker: "#0f172a",
+              dark: "#1e293b",
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+        <link rel="stylesheet" href="./style.css">
+
+    <base target="_blank" />
+  <base target="_blank">
+
+  </head>
+    <body class="bg-[#0f172a] text-white overflow-x-hidden">
+    <!-- Login Page -->
+    <div
+      id="loginPage"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-darker"
+    >
+      <div class="absolute inset-0 overflow-hidden">
+        <div
+          class="absolute top-20 right-20 w-72 h-72 bg-primary/20 rounded-full blur-3xl float-anim"
+        ></div>
+        <div
+          class="absolute bottom-20 left-20 w-96 h-96 bg-secondary/20 rounded-full blur-3xl float-anim"
+          style="animation-delay: 2s"
+        ></div>
+      </div>
+
+      <div class="relative z-10 w-full max-w-md p-8 mx-4">
+        <div class="text-center mb-8">
+          <div
+            class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-primary to-secondary mb-4 pulse-glow"
+          >
+            <i class="fas fa-code text-3xl text-white"></i>
+          </div>
+          <h1 class="text-4xl font-bold mb-2 gradient-text">CodeAcademy</h1>
+          <p class="text-gray-400">
+            Interactive Programming Education Platform
+          </p>
+        </div>
+
+        <div class="glass rounded-2xl p-8 space-y-6">
+          <div class="flex bg-dark/50 rounded-xl p-1 mb-6">
+            <button
+              onclick="switchLoginType('student')"
+              id="studentTab"
+              class="flex-1 py-2 rounded-lg text-sm font-medium transition-all bg-primary text-white"
+            >
+              Student
+            </button>
+            <button
+              onclick="switchLoginType('admin')"
+              id="adminTab"
+              class="flex-1 py-2 rounded-lg text-sm font-medium transition-all text-gray-400 hover:text-white"
+            >
+              Admin
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm text-gray-400 mb-2"
+                >Email Address</label
+              >
+              <div class="relative">
+                <i
+                  class="fas fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500"
+                ></i>
+                <input
+                  type="email"
+                  id="loginEmail"
+                  class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-600 focus:border-primary focus:outline-none transition-colors"
+                  placeholder="Enter your email"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Password</label>
+              <div class="relative">
+                <i
+                  class="fas fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500"
+                ></i>
+                <input
+                  type="password"
+                  id="loginPassword"
+                  class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-600 focus:border-primary focus:outline-none transition-colors"
+                  placeholder="Enter your password"
+                />
+              </div>
+            </div>
+          </div>
+
+          <button
+            onclick="handleLogin()"
+            class="w-full bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white font-bold py-3 rounded-xl transition-all transform hover:scale-[1.02] active:scale-[0.98]"
+          >
+            Sign In
+          </button>
+
+          <p class="text-center text-sm text-gray-500">
+            Don't have an account? Contact your administrator
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="hidden min-h-screen bg-darker">
+      <!-- Student Dashboard -->
+      <div id="studentView" class="hidden">
+        <aside
+          class="fixed left-0 top-0 h-full w-64 glass-dark z-40"
+          id="studentSidebar"
+        >
+          <div class="p-6">
+            <div class="flex items-center gap-3 mb-8">
+              <div
+                class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center"
+              >
+                <i class="fas fa-code text-white"></i>
+              </div>
+              <span class="font-bold text-xl">CodeAcademy</span>
+            </div>
+
+            <nav class="space-y-2">
+              <a
+                href="javascript:void(0)"
+                onclick="showStudentSection('courses', this)"
+                class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                <i class="fas fa-graduation-cap text-primary"></i>
+                <span>My Courses</span>
+              </a>
+              <a
+                href="javascript:void(0)"
+                onclick="showStudentSection('progress', this)"
+                class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                <i class="fas fa-chart-line text-secondary"></i>
+                <span>My Progress</span>
+              </a>
+              <a
+                href="javascript:void(0)"
+                onclick="showStudentSection('assignments', this)"
+                class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                <i class="fas fa-tasks text-accent"></i>
+                <span>Assignments</span>
+              </a>
+              <a
+                href="javascript:void(0)"
+                onclick="showStudentSection('certificates', this)"
+                class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                <i class="fas fa-certificate text-yellow-400"></i>
+                <span>Certificates</span>
+              </a>
+            </nav>
+
+            <div class="absolute bottom-6 left-6 right-6">
+              <div class="glass rounded-xl p-4">
+                <div class="flex items-center gap-3 mb-3">
+                  <img
+                    id="studentAvatar"
+                    src="https://ui-avatars.com/api/?name=Student&background=6366f1&color=fff"
+                    class="w-10 h-10 rounded-full"
+                  />
+                  <div>
+                    <p class="font-medium text-sm" id="studentNameDisplay">
+                      Student
+                    </p>
+                    <p class="text-xs text-gray-400">Student Account</p>
+                  </div>
+                </div>
+                <button
+                  onclick="logout()"
+                  class="w-full text-xs bg-red-500/20 text-red-400 py-2 rounded-lg hover:bg-red-500/30 transition-colors"
+                >
+                  <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <main class="ml-64 p-8">
+          <header class="flex justify-between items-center mb-8">
+            <div>
+              <h2 class="text-3xl font-bold mb-1">
+                Welcome back, <span id="studentHeaderName">Student</span>! 👋
+              </h2>
+              <p class="text-gray-400">Continue your learning journey</p>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="glass px-4 py-2 rounded-xl text-sm text-gray-400">
+                <i class="fas fa-book mr-2 text-primary"></i
+                ><span id="assignedCoursesCount">0 Assigned</span>
+              </div>
+              <button
+                onclick="toggleNotifications()"
+                class="w-10 h-10 rounded-xl glass flex items-center justify-center hover:bg-white/10 transition-colors relative"
+              >
+                <i class="fas fa-bell text-gray-400"></i>
+                <span
+                  id="notifBadge"
+                  class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-xs flex items-center justify-center hidden"
+                  >0</span
+                >
+              </button>
+            </div>
+          </header>
+
+          <!-- Stats Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="glass rounded-2xl p-6 card-hover">
+              <div class="flex items-center justify-between mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center"
+                >
+                  <i class="fas fa-book text-primary"></i>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold" id="activeCoursesNum">0</h3>
+              <p class="text-gray-400 text-sm">Active Courses</p>
+            </div>
+            <div class="glass rounded-2xl p-6 card-hover">
+              <div class="flex items-center justify-between mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center"
+                >
+                  <i class="fas fa-chart-line text-secondary"></i>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold" id="completedLessonsNum">0</h3>
+              <p class="text-gray-400 text-sm">Lessons Completed</p>
+            </div>
+            <div class="glass rounded-2xl p-6 card-hover">
+              <div class="flex items-center justify-between mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center"
+                >
+                  <i class="fas fa-certificate text-accent"></i>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold" id="certificatesNum">0</h3>
+              <p class="text-gray-400 text-sm">Certificates</p>
+            </div>
+          </div>
+
+          <div
+            id="notificationsPanel"
+            class="hidden fixed top-20 right-8 w-96 glass-dark rounded-2xl shadow-2xl z-50 max-h-96 overflow-hidden"
+          >
+            <div
+              class="p-4 border-b border-gray-700 flex justify-between items-center"
+            >
+              <h4 class="font-bold">Notifications</h4>
+              <button
+                onclick="markAllRead()"
+                class="text-xs text-primary hover:text-white transition-colors"
+              >
+                Mark all read
+              </button>
+            </div>
+            <div id="notificationsList" class="overflow-y-auto max-h-80"></div>
+          </div>
+
+          <!-- Student Sections -->
+          <section id="studentCoursesSection" class="slide-in">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-xl font-bold">My Assigned Courses</h3>
+              <span class="text-sm text-gray-400"
+                >Click on a course to start learning</span
+              >
+            </div>
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              id="studentCoursesContainer"
+            >
+              <div
+                class="glass rounded-2xl p-8 text-center text-gray-400 col-span-full"
+                id="noCoursesMsg"
+              >
+                <i class="fas fa-book-open text-4xl mb-4 opacity-50"></i>
+                <p>No courses assigned yet</p>
+                <p class="text-sm mt-2">
+                  Contact your administrator to get started
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="studentProgressSection" class="hidden slide-in">
+            <h3 class="text-xl font-bold mb-6">My Learning Progress</h3>
+            <div class="glass rounded-2xl p-6">
+              <div class="space-y-6" id="studentProgressContainer"></div>
+            </div>
+          </section>
+
+          <section id="studentAssignmentsSection" class="hidden slide-in">
+            <h3 class="text-xl font-bold mb-6">My Assignments</h3>
+            <div class="glass rounded-2xl p-6 text-center text-gray-400">
+              <i class="fas fa-tasks text-4xl mb-4 opacity-50"></i>
+              <p>No pending assignments</p>
+            </div>
+          </section>
+
+          <section id="studentCertificatesSection" class="hidden slide-in">
+            <h3 class="text-xl font-bold mb-6">My Certificates</h3>
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 gap-6"
+              id="studentCertificatesContainer"
+            ></div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Course Learning View (Student) -->
+      <div id="courseLearningView" class="hidden">
+        <div class="flex h-screen">
+          <!-- Lesson Sidebar -->
+          <aside
+            class="w-80 glass-dark h-full overflow-y-auto border-r border-gray-800 flex flex-col"
+          >
+            <div class="p-4 border-b border-gray-800">
+              <button
+                onclick="backToStudentDashboard()"
+                class="text-sm text-gray-400 hover:text-white transition-colors mb-2"
+              >
+                <i class="fas fa-arrow-left mr-2"></i>Back to Courses
+              </button>
+              <h3 class="font-bold text-lg" id="learningCourseTitle">
+                Course Title
+              </h3>
+              <div class="mt-2">
+                <div class="w-full bg-gray-700 rounded-full h-2">
+                  <div
+                    class="bg-gradient-to-r from-primary to-secondary h-2 rounded-full transition-all"
+                    id="courseProgressBar"
+                    style="width: 0%"
+                  ></div>
+                </div>
+                <p class="text-xs text-gray-400 mt-1">
+                  <span id="completedLessons">0</span>/<span id="totalLessons"
+                    >0</span
+                  >
+                  Lessons Completed
+                </p>
+              </div>
+            </div>
+            <div id="lessonsList" class="p-2 space-y-1"></div>
+
+            <!-- Lesson Sections Navigation -->
+            <div class="mt-auto p-4 border-t border-gray-800">
+              <p class="text-xs text-gray-500 mb-2 uppercase tracking-wider">
+                Lesson Sections
+              </p>
+              <nav class="space-y-1" id="lessonSectionsNav">
+                <a
+                  href="javascript:void(0)"
+                  onclick="showLessonSection('videos')"
+                  id="navVideos"
+                  class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/5 transition-colors text-primary"
+                >
+                  <i class="fas fa-video w-5"></i>
+                  <span class="text-sm">Videos</span>
+                  <span
+                    class="ml-auto text-xs bg-primary/20 text-primary px-2 py-0.5 rounded-full"
+                    id="videoCountBadge"
+                    >0</span
+                  >
+                </a>
+                <a
+                  href="javascript:void(0)"
+                  onclick="showLessonSection('content')"
+                  id="navContent"
+                  class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/5 transition-colors text-gray-400"
+                >
+                  <i class="fas fa-file-alt w-5"></i>
+                  <span class="text-sm">Content</span>
+                  <span
+                    class="ml-auto text-xs bg-gray-700 text-gray-400 px-2 py-0.5 rounded-full"
+                    id="contentCountBadge"
+                    >0</span
+                  >
+                </a>
+                <a
+                  href="javascript:void(0)"
+                  onclick="showLessonSection('quiz')"
+                  id="navQuiz"
+                  class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/5 transition-colors text-gray-400"
+                >
+                  <i class="fas fa-question-circle w-5"></i>
+                  <span class="text-sm">Quiz</span>
+                  <span
+                    class="ml-auto text-xs bg-pink-500/20 text-pink-400 px-2 py-0.5 rounded-full"
+                    id="quizStatusBadge"
+                    >Quiz</span
+                  >
+                </a>
+              </nav>
+            </div>
+          </aside>
+
+          <!-- Main Content Area -->
+          <main class="flex-1 h-full overflow-y-auto bg-darker">
+            <!-- Videos Section -->
+            <div id="sectionVideos" class="max-w-4xl mx-auto p-8">
+              <div class="flex items-center justify-between mb-6">
+                <h2 class="text-3xl font-bold">
+                  <i class="fas fa-video text-primary mr-3"></i>Lesson Videos
+                </h2>
+                <span class="text-sm text-gray-400" id="videoProgress"
+                  >Loading...</span
+                >
+              </div>
+              <div id="lessonVideosContainer" class="space-y-6">
+                <!-- Videos will be loaded here -->
+              </div>
+            </div>
+
+            <!-- Content Section -->
+            <div id="sectionContent" class="hidden max-w-4xl mx-auto p-8">
+              <div class="flex items-center justify-between mb-6">
+                <h2 class="text-3xl font-bold">
+                  <i class="fas fa-file-alt text-accent mr-3"></i>Lesson Content
+                </h2>
+              </div>
+              <div id="lessonContentContainer" class="space-y-6">
+                <!-- Content blocks will be loaded here -->
+              </div>
+            </div>
+
+            <!-- Quiz Section -->
+            <div id="sectionQuiz" class="hidden max-w-4xl mx-auto p-8">
+              <div class="flex items-center justify-between mb-6">
+                <h2 class="text-3xl font-bold">
+                  <i class="fas fa-question-circle text-pink-400 mr-3"></i
+                  >Lesson Quiz
+                </h2>
+                <div class="flex items-center gap-3" id="quizStats">
+                  <!-- Quiz stats will be loaded here -->
+                </div>
+              </div>
+              <div id="lessonQuizContainer" class="space-y-6">
+                <!-- Quiz will be loaded here -->
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+
+      <!-- Admin Dashboard -->
+      <div id="adminView" class="hidden">
+        <aside class="fixed left-0 top-0 h-full w-64 glass-dark z-40">
+          <div class="p-6">
+            <div class="flex items-center gap-3 mb-8">
+              <div
+                class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center"
+              >
+                <i class="fas fa-shield-alt text-white"></i>
+              </div>
+              <div>
+                <span class="font-bold text-xl block">Admin Panel</span>
+                <span class="text-xs text-primary">Management System</span>
+              </div>
+            </div>
+
+            <nav class="space-y-2">
+              <a
+                href="javascript:void(0)"
+                onclick="showAdminSection('dashboard', this)"
+                class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                <i class="fas fa-home text-primary"></i>
+                <span>Dashboard</span>
+              </a>
+              <a
+                href="javascript:void(0)"
+                onclick="showAdminSection('students', this)"
+                class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                <i class="fas fa-user-graduate text-secondary"></i>
+                <span>Students</span>
+                <span
+                  class="ml-auto bg-secondary/20 text-secondary text-xs px-2 py-0.5 rounded-full"
+                  id="adminStudentCount"
+                  >0</span
+                >
+              </a>
+              <a
+                href="javascript:void(0)"
+                onclick="showAdminSection('courses', this)"
+                class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                <i class="fas fa-book text-accent"></i>
+                <span>Courses</span>
+                <span
+                  class="ml-auto bg-primary/20 text-primary text-xs px-2 py-0.5 rounded-full"
+                  id="adminCourseCount"
+                  >0</span
+                >
+              </a>
+              <a
+                href="javascript:void(0)"
+                onclick="showAdminSection('lessons', this)"
+                class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                <i class="fas fa-chalkboard-teacher text-pink-400"></i>
+                <span>Lessons & Quizzes</span>
+              </a>
+              <a
+                href="javascript:void(0)"
+                onclick="showAdminSection('assignments', this)"
+                class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                <i class="fas fa-link text-green-400"></i>
+                <span>Assignments</span>
+              </a>
+              <a
+                href="javascript:void(0)"
+                onclick="showAdminSection('notifications', this)"
+                class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                <i class="fas fa-bell text-yellow-400"></i>
+                <span>Notifications</span>
+                <span
+                  class="ml-auto bg-yellow-500/20 text-yellow-400 text-xs px-2 py-0.5 rounded-full"
+                  id="adminNotifCount"
+                  >0</span
+                >
+              </a>
+            </nav>
+
+            <div class="absolute bottom-6 left-6 right-6">
+              <div class="glass rounded-xl p-4">
+                <div class="flex items-center gap-3 mb-3">
+                  <img
+                    src="https://ui-avatars.com/api/?name=Admin&background=ef4444&color=fff"
+                    class="w-10 h-10 rounded-full"
+                  />
+                  <div>
+                    <p class="font-medium text-sm">Administrator</p>
+                    <p class="text-xs text-gray-400">System Manager</p>
+                  </div>
+                </div>
+                <button
+                  onclick="logout()"
+                  class="w-full text-xs bg-red-500/20 text-red-400 py-2 rounded-lg hover:bg-red-500/30 transition-colors"
+                >
+                  <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <main class="ml-64 p-8">
+          <header class="flex justify-between items-center mb-8">
+            <div>
+              <h2 class="text-3xl font-bold mb-1">Admin Dashboard</h2>
+              <p class="text-gray-400">
+                Manage students, courses, lessons and quizzes
+              </p>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="glass px-4 py-2 rounded-xl flex items-center gap-2">
+                <i class="fas fa-calendar text-gray-400"></i>
+                <span class="text-sm" id="currentDate">May 17, 2026</span>
+              </div>
+              <button
+                onclick="toggleAdminNotifications()"
+                class="w-10 h-10 rounded-xl glass flex items-center justify-center hover:bg-white/10 transition-colors relative"
+              >
+                <i class="fas fa-bell text-gray-400"></i>
+                <span
+                  id="adminNotifBadge"
+                  class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-xs flex items-center justify-center hidden"
+                  >0</span
+                >
+              </button>
+            </div>
+          </header>
+
+          <div
+            id="adminNotificationsPanel"
+            class="hidden fixed top-20 right-8 w-96 glass-dark rounded-2xl shadow-2xl z-50 max-h-96 overflow-hidden"
+          >
+            <div
+              class="p-4 border-b border-gray-700 flex justify-between items-center"
+            >
+              <h4 class="font-bold">System Notifications</h4>
+              <button
+                onclick="markAllAdminRead()"
+                class="text-xs text-primary hover:text-white transition-colors"
+              >
+                Mark all read
+              </button>
+            </div>
+            <div
+              id="adminNotificationsList"
+              class="overflow-y-auto max-h-80"
+            ></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-8">
+            <div class="glass rounded-2xl p-6 card-hover">
+              <div class="flex items-center justify-between mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center"
+                >
+                  <i class="fas fa-users text-primary"></i>
+                </div>
+                <span class="text-green-400 text-sm"
+                  ><i class="fas fa-arrow-up mr-1"></i>New</span
+                >
+              </div>
+              <h3 class="text-2xl font-bold" id="totalStudents">0</h3>
+              <p class="text-gray-400 text-sm">Total Students</p>
+            </div>
+            <div class="glass rounded-2xl p-6 card-hover">
+              <div class="flex items-center justify-between mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center"
+                >
+                  <i class="fas fa-book text-secondary"></i>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold" id="totalCourses">0</h3>
+              <p class="text-gray-400 text-sm">Available Courses</p>
+            </div>
+            <div class="glass rounded-2xl p-6 card-hover">
+              <div class="flex items-center justify-between mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center"
+                >
+                  <i class="fas fa-chalkboard-teacher text-pink-400"></i>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold" id="totalLessonsAdmin">0</h3>
+              <p class="text-gray-400 text-sm">Total Lessons</p>
+            </div>
+            <div class="glass rounded-2xl p-6 card-hover">
+              <div class="flex items-center justify-between mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center"
+                >
+                  <i class="fas fa-question-circle text-accent"></i>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold" id="totalQuizzesAdmin">0</h3>
+              <p class="text-gray-400 text-sm">Total Quizzes</p>
+            </div>
+            <div class="glass rounded-2xl p-6 card-hover">
+              <div class="flex items-center justify-between mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center"
+                >
+                  <i class="fas fa-link text-green-400"></i>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold" id="totalAssignments">0</h3>
+              <p class="text-gray-400 text-sm">Assignments</p>
+            </div>
+          </div>
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"
+          >
+            <button
+              onclick="openModal('createStudentModal')"
+              class="glass rounded-2xl p-6 card-hover text-left group"
+            >
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-14 h-14 rounded-xl bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 transition-colors"
+                >
+                  <i class="fas fa-user-plus text-primary text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg">Create Student</h4>
+                  <p class="text-gray-400 text-sm">Add new student account</p>
+                </div>
+              </div>
+            </button>
+            <button
+              onclick="openModal('addCourseModal')"
+              class="glass rounded-2xl p-6 card-hover text-left group"
+            >
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-14 h-14 rounded-xl bg-secondary/20 flex items-center justify-center group-hover:bg-secondary/30 transition-colors"
+                >
+                  <i class="fas fa-plus-circle text-secondary text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg">Add Course</h4>
+                  <p class="text-gray-400 text-sm">
+                    Create new programming course
+                  </p>
+                </div>
+              </div>
+            </button>
+            <button
+              onclick="openModal('addLessonModal')"
+              class="glass rounded-2xl p-6 card-hover text-left group"
+            >
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-14 h-14 rounded-xl bg-pink-500/20 flex items-center justify-center group-hover:bg-pink-500/30 transition-colors"
+                >
+                  <i
+                    class="fas fa-chalkboard-teacher text-pink-400 text-2xl"
+                  ></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg">Add Lesson</h4>
+                  <p class="text-gray-400 text-sm">
+                    Create lesson with video & quiz
+                  </p>
+                </div>
+              </div>
+            </button>
+            <button
+              onclick="openModal('assignCourseModal')"
+              class="glass rounded-2xl p-6 card-hover text-left group"
+            >
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-14 h-14 rounded-xl bg-green-500/20 flex items-center justify-center group-hover:bg-green-500/30 transition-colors"
+                >
+                  <i class="fas fa-link text-green-400 text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg">Assign Course</h4>
+                  <p class="text-gray-400 text-sm">
+                    Assign courses to students
+                  </p>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Admin Sections -->
+          <div id="adminStudentsSection" class="glass rounded-2xl p-6 mb-8">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-xl font-bold">Student Management</h3>
+              <div class="flex gap-2">
+                <input
+                  type="text"
+                  id="searchStudents"
+                  onkeyup="searchStudents()"
+                  placeholder="Search students..."
+                  class="bg-dark/50 border border-gray-700 rounded-lg px-4 py-2 text-sm focus:border-primary focus:outline-none"
+                />
+                <button
+                  onclick="openModal('assignCourseModal')"
+                  class="px-4 py-2 bg-green-500/20 text-green-400 rounded-lg hover:bg-green-500/30 transition-colors text-sm"
+                >
+                  <i class="fas fa-link mr-2"></i>Assign
+                </button>
+                <button
+                  onclick="openModal('createStudentModal')"
+                  class="px-4 py-2 bg-primary/20 text-primary rounded-lg hover:bg-primary/30 transition-colors text-sm"
+                >
+                  <i class="fas fa-plus mr-2"></i>Create
+                </button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="border-b border-gray-700">
+                  <tr class="text-gray-400 text-sm">
+                    <th class="pb-4 pl-4">Student</th>
+                    <th class="pb-4">Email</th>
+                    <th class="pb-4">Assigned Courses</th>
+                    <th class="pb-4">Progress</th>
+                    <th class="pb-4">Status</th>
+                    <th class="pb-4 pr-4">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="text-sm" id="studentsTable"></tbody>
+              </table>
+              <div
+                id="noStudentsMsg"
+                class="text-center py-8 text-gray-400 hidden"
+              >
+                <i class="fas fa-users text-3xl mb-3 opacity-50"></i>
+                <p>No students created yet</p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="adminCoursesSection"
+            class="hidden glass rounded-2xl p-6 mb-8"
+          >
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-xl font-bold">Course Management</h3>
+              <button
+                onclick="openModal('addCourseModal')"
+                class="px-4 py-2 bg-secondary/20 text-secondary rounded-lg hover:bg-secondary/30 transition-colors text-sm"
+              >
+                <i class="fas fa-plus mr-2"></i>Add Course
+              </button>
+            </div>
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              id="adminCoursesGrid"
+            ></div>
+          </div>
+
+          <div
+            id="adminLessonsSection"
+            class="hidden glass rounded-2xl p-6 mb-8"
+          >
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-xl font-bold">Lessons & Quizzes Management</h3>
+              <button
+                onclick="openModal('addLessonModal')"
+                class="px-4 py-2 bg-pink-500/20 text-pink-400 rounded-lg hover:bg-pink-500/30 transition-colors text-sm"
+              >
+                <i class="fas fa-plus mr-2"></i>Add Lesson
+              </button>
+            </div>
+            <div class="space-y-4" id="adminLessonsList"></div>
+          </div>
+
+          <div
+            id="adminAssignmentsSection"
+            class="hidden glass rounded-2xl p-6 mb-8"
+          >
+            <h3 class="text-xl font-bold mb-6">Course Assignments</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="border-b border-gray-700">
+                  <tr class="text-gray-400 text-sm">
+                    <th class="pb-4 pl-4">Student</th>
+                    <th class="pb-4">Course</th>
+                    <th class="pb-4">Assigned Date</th>
+                    <th class="pb-4">Status</th>
+                    <th class="pb-4 pr-4">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="text-sm" id="assignmentsTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div
+            id="adminNotificationsSection"
+            class="hidden glass rounded-2xl p-6"
+          >
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-xl font-bold">Send Notification</h3>
+            </div>
+            <form
+              onsubmit="sendNotification(event)"
+              class="space-y-4 max-w-2xl"
+            >
+              <div>
+                <label class="block text-sm text-gray-400 mb-2"
+                  >Target Audience</label
+                >
+                <select
+                  id="notifTarget"
+                  class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                >
+                  <option value="all">All Students</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Title</label>
+                <input
+                  type="text"
+                  id="notifTitle"
+                  required
+                  class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                  placeholder="Notification title"
+                />
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Message</label>
+                <textarea
+                  id="notifMessage"
+                  rows="3"
+                  required
+                  class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                  placeholder="Your message..."
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-xl hover:opacity-90 transition-opacity"
+              >
+                <i class="fas fa-paper-plane mr-2"></i>Send Notification
+              </button>
+            </form>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Create Student Modal -->
+    <div id="createStudentModal" class="fixed inset-0 z-50 hidden">
+      <div
+        class="absolute inset-0 bg-black/80 backdrop-blur-sm"
+        onclick="closeModal('createStudentModal')"
+      ></div>
+      <div
+        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-lg p-4"
+      >
+        <div class="glass-dark rounded-2xl p-8 modal-enter">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold">Create Student Account</h3>
+            <button
+              onclick="closeModal('createStudentModal')"
+              class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center transition-colors"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <form onsubmit="createStudent(event)" class="space-y-4">
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Full Name *</label
+              ><input
+                type="text"
+                id="newStudentName"
+                required
+                class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                placeholder="John Doe"
+              />
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2"
+                >Email Address *</label
+              ><input
+                type="email"
+                id="newStudentEmail"
+                required
+                class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                placeholder="student@codeacademy.com"
+              />
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Password *</label
+              ><input
+                type="text"
+                id="newStudentPassword"
+                required
+                class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                placeholder="Temporary password"
+              />
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2"
+                >Phone Number</label
+              ><input
+                type="tel"
+                id="newStudentPhone"
+                class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                placeholder="+1 (555) 000-0000"
+              />
+            </div>
+            <div class="flex gap-3 mt-6">
+              <button
+                type="submit"
+                class="flex-1 bg-gradient-to-r from-primary to-secondary text-white font-bold py-3 rounded-xl hover:opacity-90 transition-opacity"
+              >
+                <i class="fas fa-user-plus mr-2"></i>Create Account
+              </button>
+              <button
+                type="button"
+                onclick="closeModal('createStudentModal')"
+                class="px-6 py-3 border border-gray-700 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div id="editStudentModal" class="fixed inset-0 z-50 hidden">
+      <div
+        class="absolute inset-0 bg-black/80 backdrop-blur-sm"
+        onclick="closeModal('editStudentModal')"
+      ></div>
+      <div
+        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-lg p-4"
+      >
+        <div class="glass-dark rounded-2xl p-8 modal-enter">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold">Edit Student</h3>
+            <button
+              onclick="closeModal('editStudentModal')"
+              class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center transition-colors"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <form onsubmit="updateStudent(event)" class="space-y-4">
+            <input type="hidden" id="editStudentIndex" />
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Full Name</label
+              ><input
+                type="text"
+                id="editStudentName"
+                required
+                class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2"
+                >Email Address</label
+              ><input
+                type="email"
+                id="editStudentEmail"
+                required
+                class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2"
+                >New Password (leave blank to keep current)</label
+              ><input
+                type="text"
+                id="editStudentPassword"
+                class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                placeholder="Enter new password or leave blank"
+              />
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2"
+                >Phone Number</label
+              ><input
+                type="tel"
+                id="editStudentPhone"
+                class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+              />
+            </div>
+            <div class="flex gap-3 mt-6">
+              <button
+                type="submit"
+                class="flex-1 bg-gradient-to-r from-primary to-secondary text-white font-bold py-3 rounded-xl hover:opacity-90 transition-opacity"
+              >
+                <i class="fas fa-save mr-2"></i>Save Changes
+              </button>
+              <button
+                type="button"
+                onclick="closeModal('editStudentModal')"
+                class="px-6 py-3 border border-gray-700 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Course Modal -->
+    <div id="addCourseModal" class="fixed inset-0 z-50 hidden">
+      <div
+        class="absolute inset-0 bg-black/80 backdrop-blur-sm"
+        onclick="closeModal('addCourseModal')"
+      ></div>
+      <div
+        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl p-4"
+      >
+        <div
+          class="glass-dark rounded-2xl p-8 modal-enter max-h-[90vh] overflow-y-auto"
+        >
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold">Add New Course</h3>
+            <button
+              onclick="closeModal('addCourseModal')"
+              class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center transition-colors"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <form onsubmit="addCourse(event)" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm text-gray-400 mb-2"
+                  >Course Title *</label
+                ><input
+                  type="text"
+                  id="courseTitle"
+                  required
+                  class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                  placeholder="e.g. Python for Beginners"
+                />
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2"
+                  >Instructor Name *</label
+                ><input
+                  type="text"
+                  id="courseInstructor"
+                  required
+                  class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                  placeholder="Instructor name"
+                />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Level</label
+                ><select
+                  id="courseLevel"
+                  class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                >
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2"
+                  >Duration (hours)</label
+                ><input
+                  type="number"
+                  id="courseDuration"
+                  required
+                  class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                  placeholder="20"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Description</label
+              ><textarea
+                id="courseDesc"
+                rows="3"
+                class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                placeholder="Brief course description..."
+              ></textarea>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2"
+                >Course Image</label
+              >
+              <div class="space-y-3">
+                <div class="flex gap-2">
+                  <input
+                    type="file"
+                    id="courseImageFile"
+                    accept="image/*"
+                    onchange="previewImage(this, 'add')"
+                    class="hidden"
+                  />
+                  <button
+                    type="button"
+                    onclick="document.getElementById('courseImageFile').click()"
+                    class="px-4 py-2 bg-dark/50 border border-gray-700 rounded-xl hover:bg-white/5 transition-colors text-sm"
+                  >
+                    <i class="fas fa-upload mr-2"></i>Choose Image
+                  </button>
+                  <span
+                    id="courseImageName"
+                    class="text-sm text-gray-400 self-center"
+                    >No image selected</span
+                  >
+                </div>
+                <img
+                  id="courseImagePreview"
+                  class="image-preview"
+                  alt="Course preview"
+                />
+              </div>
+            </div>
+            <div class="flex gap-3 mt-6">
+              <button
+                type="submit"
+                class="flex-1 bg-gradient-to-r from-secondary to-primary text-white font-bold py-3 rounded-xl hover:opacity-90 transition-opacity"
+              >
+                <i class="fas fa-plus mr-2"></i>Add Course
+              </button>
+              <button
+                type="button"
+                onclick="closeModal('addCourseModal')"
+                class="px-6 py-3 border border-gray-700 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Course Modal -->
+    <div id="editCourseModal" class="fixed inset-0 z-50 hidden">
+      <div
+        class="absolute inset-0 bg-black/80 backdrop-blur-sm"
+        onclick="closeModal('editCourseModal')"
+      ></div>
+      <div
+        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl p-4"
+      >
+        <div
+          class="glass-dark rounded-2xl p-8 modal-enter max-h-[90vh] overflow-y-auto"
+        >
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold">Edit Course</h3>
+            <button
+              onclick="closeModal('editCourseModal')"
+              class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center transition-colors"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <form onsubmit="updateCourse(event)" class="space-y-4">
+            <input type="hidden" id="editCourseId" />
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm text-gray-400 mb-2"
+                  >Course Title</label
+                ><input
+                  type="text"
+                  id="editCourseTitle"
+                  required
+                  class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                />
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2"
+                  >Instructor Name</label
+                ><input
+                  type="text"
+                  id="editCourseInstructor"
+                  required
+                  class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Level</label
+                ><select
+                  id="editCourseLevel"
+                  class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                >
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2"
+                  >Duration (hours)</label
+                ><input
+                  type="number"
+                  id="editCourseDuration"
+                  required
+                  class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Description</label
+              ><textarea
+                id="editCourseDesc"
+                rows="3"
+                class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+              ></textarea>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2"
+                >Change Course Image</label
+              >
+              <div class="space-y-3">
+                <div class="flex gap-2">
+                  <input
+                    type="file"
+                    id="editCourseImageFile"
+                    accept="image/*"
+                    onchange="previewImage(this, 'edit')"
+                    class="hidden"
+                  />
+                  <button
+                    type="button"
+                    onclick="
+                      document.getElementById('editCourseImageFile').click()
+                    "
+                    class="px-4 py-2 bg-dark/50 border border-gray-700 rounded-xl hover:bg-white/5 transition-colors text-sm"
+                  >
+                    <i class="fas fa-upload mr-2"></i>Choose New Image
+                  </button>
+                </div>
+                <img
+                  id="editCourseImagePreview"
+                  class="image-preview"
+                  style="
+                    max-height: 200px;
+                    object-fit: cover;
+                    border-radius: 12px;
+                  "
+                  alt="Current course image"
+                />
+              </div>
+            </div>
+            <div class="flex gap-3 mt-6">
+              <button
+                type="submit"
+                class="flex-1 bg-gradient-to-r from-primary to-secondary text-white font-bold py-3 rounded-xl hover:opacity-90 transition-opacity"
+              >
+                <i class="fas fa-save mr-2"></i>Save Changes
+              </button>
+              <button
+                type="button"
+                onclick="deleteCurrentCourse()"
+                class="px-6 py-3 bg-red-500/20 text-red-400 rounded-xl hover:bg-red-500/30 transition-colors"
+              >
+                <i class="fas fa-trash mr-2"></i>Delete
+              </button>
+              <button
+                type="button"
+                onclick="closeModal('editCourseModal')"
+                class="px-6 py-3 border border-gray-700 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Lesson Modal -->
+    <div id="addLessonModal" class="fixed inset-0 z-50 hidden">
+      <div
+        class="absolute inset-0 bg-black/80 backdrop-blur-sm"
+        onclick="closeModal('addLessonModal')"
+      ></div>
+      <div
+        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl p-4"
+      >
+        <div
+          class="glass-dark rounded-2xl p-8 modal-enter max-h-[95vh] overflow-y-auto"
+        >
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold">Add New Lesson</h3>
+            <button
+              onclick="closeModal('addLessonModal')"
+              class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center transition-colors"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <form onsubmit="addLesson(event)" class="space-y-4">
+            <div>
+              <label class="block text-sm text-gray-400 mb-2"
+                >Select Course *</label
+              >
+              <select
+                id="lessonCourseSelect"
+                required
+                class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+              >
+                <option value="">Choose a course...</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2"
+                >Lesson Title *</label
+              >
+              <input
+                type="text"
+                id="lessonTitle"
+                required
+                class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                placeholder="e.g. Introduction to Variables"
+              />
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2"
+                >Lesson Order (Number)</label
+              >
+              <input
+                type="number"
+                id="lessonOrder"
+                min="1"
+                required
+                class="w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                placeholder="1"
+              />
+            </div>
+            <!-- Videos Section -->
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <label class="block text-sm text-gray-400">Videos</label>
+                <button
+                  type="button"
+                  onclick="addVideoField()"
+                  class="text-xs text-primary hover:text-white transition-colors"
+                >
+                  <i class="fas fa-plus mr-1"></i>Add Video
+                </button>
+              </div>
+              <div id="addVideosContainer" class="space-y-2">
+                <div
+                  class="video-field flex flex-col gap-2 p-3 bg-dark/30 rounded-xl"
+                >
+                  <input
+                    type="url"
+                    class="video-url w-full bg-dark/50 border border-gray-700 rounded-xl py-2 px-3 text-sm text-white focus:border-primary focus:outline-none"
+                    placeholder="Video URL (YouTube or direct link)"
+                  />
+                  <input
+                    type="url"
+                    class="video-link w-full bg-dark/50 border border-gray-700 rounded-xl py-2 px-3 text-sm text-white focus:border-primary focus:outline-none"
+                    placeholder="Related Link (optional)"
+                  />
+                  <button
+                    type="button"
+                    onclick="removeVideoField(this)"
+                    class="text-red-400 hover:text-red-300 text-sm self-end"
+                  >
+                    <i class="fas fa-trash mr-1"></i>Remove
+                  </button>
+                </div>
+              </div>
+              <p class="text-xs text-gray-500">
+                Add videos with optional related links
+              </p>
+            </div>
+
+            <!-- Content Blocks Section -->
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <label class="block text-sm text-gray-400"
+                  >Content Blocks</label
+                >
+                <button
+                  type="button"
+                  onclick="addContentBlock()"
+                  class="text-xs text-primary hover:text-white transition-colors"
+                >
+                  <i class="fas fa-plus mr-1"></i>Add Content Block
+                </button>
+              </div>
+              <div id="addContentBlocksContainer" class="space-y-3">
+                <div class="content-block glass rounded-xl p-4 space-y-2">
+                  <div class="flex justify-between items-center">
+                    <select
+                      class="content-type bg-dark/50 border border-gray-700 rounded-lg px-3 py-1 text-sm text-white focus:border-primary focus:outline-none"
+                    >
+                      <option value="text">Text / HTML</option>
+                      <option value="code">Code</option>
+                      <option value="image">Image URL</option>
+                    </select>
+                    <button
+                      type="button"
+                      onclick="removeContentBlock(this)"
+                      class="text-red-400 hover:text-red-300"
+                    >
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                  <textarea
+                    class="content-value w-full bg-dark/50 border border-gray-700 rounded-xl py-3 px-4 text-white focus:border-primary focus:outline-none"
+                    rows="4"
+                    placeholder="Enter content here..."
+                  ></textarea>
+                  <input
+                    type="url"
+                    class="content-link w-full bg-dark/50 border border-gray-700 rounded-xl py-2 px-3 text-sm text-white focus:border-primary focus:outline-none"
+                    placeholder="Related Link (optional)"
+                  />
+                </div>
+              </div>
+              <p class="text-xs text-gray-500">
+                Add multiple content blocks with optional links
+              </p>
+            </div>
+
+            <!-- Quiz Section -->
+            <div class="border border-gray-700 rounded-xl p-4 space-y-4">
+              <div class="flex justify-between items-center">
+                <h4 class="font-bold text-pink-400">
+                  <i class="fas fa-question-circle mr-2"></i>Quiz for this
+                  Lesson
+                </h4>
+                <span class="text-xs text-gray-500"
+                  >Student must pass to unlock next lesson</span
+                >
+              </div>
+
+              <div id="addQuizQuestionsContainer" class="space-y-4">
+                <!-- Questions will be added here -->
+              </div>
+
+              <button
+                type="button"
+                onclick="addQuizQuestion()"
+                class="w-full py-2 border border-dashed border-gray-600 rounded-xl text-gray-400 hover:border-primary hover:text-primary transition-colors"
+              >
+                <i class="fas fa-plus mr-2"></i>Add Question
+              </button>
+            </div>
+
+            <div class="flex gap-3 mt-6">
+              <button
+                type="submit"
+                class="flex-1 bg-gradient-to-r from-pink-500 to-primary text-white font-bold py-3 rounded-xl hover:opacity-90 transition-opacity"
+              >
+                <i class="fas fa-save mr-2"></i>Save Lesson
+              </button>
+              <button
+                type="button"
+                onclick="closeModal('addLessonModal')"
+                class="px-6 py-3 border border-gray-700 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Assign Course Modal -->
+    <div id="assignCourseModal" class="fixed inset-0 z-50 hidden">
+      <div
+        class="absolute inset-0 bg-black/80 backdrop-blur-sm"
+        onclick="closeModal('assignCourseModal')"
+      ></div>
+      <div
+        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl p-4"
+      >
+        <div
+          class="glass-dark rounded-2xl p-8 modal-enter max-h-[90vh] overflow-y-auto"
+        >
+          <div class="flex justify-between items-center mb-6">
+            <div>
+              <h3 class="text-2xl font-bold">Assign Courses to Students</h3>
+              <p class="text-sm text-gray-400 mt-1">
+                Select students and assign available courses
+              </p>
+            </div>
+            <button
+              onclick="closeModal('assignCourseModal')"
+              class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center transition-colors"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <form onsubmit="assignCourses(event)" class="space-y-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-3"
+                >Step 1: Select Students</label
+              >
+              <div
+                class="glass rounded-xl p-4 max-h-48 overflow-y-auto"
+                id="assignStudentsList"
+              ></div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-3"
+                >Step 2: Select Courses to Assign</label
+              >
+              <div
+                class="glass rounded-xl p-4 max-h-48 overflow-y-auto"
+                id="assignCoursesList"
+              ></div>
+            </div>
+            <div class="flex gap-3">
+              <button
+                type="submit"
+                class="flex-1 bg-gradient-to-r from-accent to-primary text-white font-bold py-3 rounded-xl hover:opacity-90 transition-opacity"
+              >
+                <i class="fas fa-link mr-2"></i>Assign Courses
+              </button>
+              <button
+                type="button"
+                onclick="closeModal('assignCourseModal')"
+                class="px-6 py-3 border border-gray-700 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div
+      id="toast"
+      class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300"
+    >
+      <div
+        class="glass-dark px-6 py-4 rounded-xl flex items-center gap-3 shadow-2xl"
+      >
+        <div
+          id="toastIcon"
+          class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center"
+        >
+          <i class="fas fa-check text-green-400"></i>
+        </div>
+        <span id="toastMessage">Operation successful!</span>
+      </div>
+    </div>
+<script src="./script.js"></script>
+  </body>
+
+</html>
