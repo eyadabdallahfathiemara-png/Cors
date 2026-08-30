@@ -1601,19 +1601,39 @@
       let videoCount = 1;
       let contentBlockCount = 1;
 
-      function addVideoField() {
-        videoCount++;
-        const container = document.getElementById("lessonVideosContainer");
-        const div = document.createElement("div");
-        div.className =
-          "video-field flex flex-col gap-2 p-3 bg-dark/30 rounded-xl";
-        div.innerHTML = `
-                <input type="url" class="video-url w-full bg-dark/50 border border-gray-700 rounded-xl py-2 px-3 text-sm text-white focus:border-primary focus:outline-none" placeholder="Video URL (YouTube or direct link)">
-                <input type="url" class="video-link w-full bg-dark/50 border border-gray-700 rounded-xl py-2 px-3 text-sm text-white focus:border-primary focus:outline-none" placeholder="Related Link (optional)">
-                <button type="button" onclick="removeVideoField(this)" class="text-red-400 hover:text-red-300 text-sm self-end"><i class="fas fa-trash mr-1"></i>Remove</button>
-            `;
-        container.appendChild(div);
-      }
+function addVideoField() {
+  videoCount++;
+  const container = document.getElementById("addVideosContainer");
+
+  const div = document.createElement("div");
+
+  div.className =
+    "video-field flex flex-col gap-2 p-3 bg-dark/30 rounded-xl";
+
+  div.innerHTML = `
+    <input
+      type="url"
+      class="video-url w-full bg-dark/50 border border-gray-700 rounded-xl py-2 px-3 text-sm text-white focus:border-primary focus:outline-none"
+      placeholder="Video URL (YouTube or direct link)"
+    >
+
+    <input
+      type="url"
+      class="video-link w-full bg-dark/50 border border-gray-700 rounded-xl py-2 px-3 text-sm text-white focus:border-primary focus:outline-none"
+      placeholder="Related Link (optional)"
+    >
+
+    <button
+      type="button"
+      onclick="removeVideoField(this)"
+      class="text-red-400 hover:text-red-300 text-sm self-end"
+    >
+      <i class="fas fa-trash mr-1"></i>Remove
+    </button>
+  `;
+
+  container.appendChild(div);
+}
 
       function removeVideoField(btn) {
         const field = btn.closest(".video-field");
